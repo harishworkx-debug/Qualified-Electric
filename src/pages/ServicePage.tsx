@@ -10,12 +10,127 @@ import SEO, { faqSchema, localBusinessSchema, serviceSchema, breadcrumbSchema } 
 import FAQAccordion from '@/components/FAQAccordion';
 import QuoteFormModal from '@/components/QuoteFormModal';
 
+const relatedServiceMap: Record<string, string[]> = {
+  'residential-electrician-denver-co': [
+    'electrical-repair-denver-co',
+    'electrical-panel-upgrade-denver-co',
+    'residential-wiring-denver-co',
+    'ev-charger-installation-denver-co',
+  ],
+  'electrical-repair-denver-co': [
+    'residential-electrician-denver-co',
+    'electrical-troubleshooting-denver-co',
+    'outlet-repair-denver-co',
+    'electrical-panel-upgrade-denver-co',
+  ],
+  'electrical-panel-upgrade-denver-co': [
+    'residential-electrician-denver-co',
+    'electrical-repair-denver-co',
+    'residential-wiring-denver-co',
+    'ev-charger-installation-denver-co',
+  ],
+  'residential-wiring-denver-co': [
+    'residential-electrician-denver-co',
+    'electrical-panel-upgrade-denver-co',
+    'electrical-troubleshooting-denver-co',
+    'outlet-repair-denver-co',
+  ],
+  'outlet-repair-denver-co': [
+    'residential-electrician-denver-co',
+    'switch-repair-denver-co',
+    'electrical-repair-denver-co',
+    'electrical-inspection-denver-co',
+  ],
+  'switch-repair-denver-co': [
+    'residential-electrician-denver-co',
+    'outlet-repair-denver-co',
+    'lighting-installation-denver-co',
+    'electrical-repair-denver-co',
+  ],
+  'lighting-installation-denver-co': [
+    'residential-electrician-denver-co',
+    'ceiling-fan-installation-denver-co',
+    'switch-repair-denver-co',
+    'residential-wiring-denver-co',
+  ],
+  'ceiling-fan-installation-denver-co': [
+    'residential-electrician-denver-co',
+    'lighting-installation-denver-co',
+    'switch-repair-denver-co',
+    'residential-wiring-denver-co',
+  ],
+  'ev-charger-installation-denver-co': [
+    'residential-electrician-denver-co',
+    'electrical-panel-upgrade-denver-co',
+    'surge-protection-denver-co',
+    'electrical-inspection-denver-co',
+  ],
+  'electrical-inspection-denver-co': [
+    'residential-electrician-denver-co',
+    'electrical-panel-upgrade-denver-co',
+    'electrical-troubleshooting-denver-co',
+    'residential-wiring-denver-co',
+  ],
+  'surge-protection-denver-co': [
+    'residential-electrician-denver-co',
+    'electrical-panel-upgrade-denver-co',
+    'ev-charger-installation-denver-co',
+    'generator-installation-denver-co',
+  ],
+  'electrical-troubleshooting-denver-co': [
+    'residential-electrician-denver-co',
+    'electrical-repair-denver-co',
+    'electrical-inspection-denver-co',
+    'outlet-repair-denver-co',
+  ],
+  'generator-installation-denver-co': [
+    'residential-electrician-denver-co',
+    'electrical-panel-upgrade-denver-co',
+    'surge-protection-denver-co',
+    'electrical-inspection-denver-co',
+  ],
+};
+
+const relatedBlogMap: Record<string, string[]> = {
+  'electrical-panel-upgrade-denver-co': [
+    'when-to-upgrade-electrical-panel',
+    'electrician-cost-denver-co',
+    'how-to-choose-electrician-denver',
+  ],
+  'ev-charger-installation-denver-co': [
+    'ev-charger-installation-cost-colorado',
+    'when-to-upgrade-electrical-panel',
+    'electrician-cost-denver-co',
+  ],
+  'residential-wiring-denver-co': [
+    'signs-home-needs-rewiring',
+    'electrician-cost-denver-co',
+    'how-to-choose-electrician-denver',
+  ],
+  'electrical-troubleshooting-denver-co': [
+    'signs-home-needs-rewiring',
+    'when-to-upgrade-electrical-panel',
+    'electrician-cost-denver-co',
+  ],
+};
+
 export default function ServicePage({ slug }: { slug: string }) {
   const [isQuoteOpen, setIsQuoteOpen] = useState(false);
 
   const service = services.find((item) => item.slug === slug) || services[0];
-  const relatedServices = services.filter((item) => item.slug !== service.slug).slice(0, 4);
-  const featuredBlogs = blogPosts.slice(0, 3);
+  const mappedServiceSlugs = relatedServiceMap[service.slug];
+  const relatedServices = mappedServiceSlugs
+    ? mappedServiceSlugs
+        .map((s) => services.find((item) => item.slug === s))
+        .filter((item): item is NonNullable<typeof item> => Boolean(item))
+    : services.filter((item) => item.slug !== service.slug).slice(0, 4);
+
+  const mappedBlogSlugs = relatedBlogMap[service.slug];
+  const featuredBlogs = mappedBlogSlugs
+    ? mappedBlogSlugs
+        .map((s) => blogPosts.find((post) => post.slug === s))
+        .filter((post): post is NonNullable<typeof post> => Boolean(post))
+    : blogPosts.slice(0, 3);
 
   const processSteps = [
     {
@@ -395,8 +510,8 @@ export default function ServicePage({ slug }: { slug: string }) {
               <p className="text-ink-600 text-sm mb-6 leading-relaxed">
                 Qualified Electric dispatches licensed master electricians to single-family homes and townhomes throughout all major Denver metro communities:
               </p>
-              <div className="grid sm:grid-cols-2 gap-3">
-                {serviceAreas.slice(0, 8).map((area) => (
+              <div className="grid sm:grid-cols-2 lg:grid-cols-3 gap-3">
+                {serviceAreas.map((area) => (
                   <Link
                     key={area.slug}
                     to={`/${area.slug}`}

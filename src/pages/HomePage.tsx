@@ -7,7 +7,7 @@ import {
   Cable, ToggleLeft, Fan, BatteryCharging, ClipboardCheck, Search,
   CheckCircle2, DollarSign, FileCheck, Layers, HelpCircle, AlertCircle
 } from 'lucide-react';
-import SEO, { faqSchema, localBusinessSchema } from '@/components/SEO';
+import SEO, { faqSchema, localBusinessSchema, webSiteSchema } from '@/components/SEO';
 import FAQAccordion from '@/components/FAQAccordion';
 import CTASection from '@/components/CTASection';
 import {
@@ -38,9 +38,9 @@ export default function HomePage() {
   return (
     <>
       <SEO
-        title="Electrician in Denver, CO | Qualified Electric"
-        description="Qualified Electric is your trusted residential electrician in Denver, CO. Professional electrical repairs, 200A panel upgrades, home rewiring, lighting, EV chargers, and safety inspections. Call (720) 794-0714."
-        schema={[localBusinessSchema, faqSchema(homepageFaqs)]}
+        title="Qualified Electric | Residential Electrician in Denver, CO"
+        description="Qualified Electric provides residential electrical repair, panel upgrades, home wiring, EV charger installation and more in Denver, CO. Contact our team for an estimate."
+        schema={[localBusinessSchema, webSiteSchema, faqSchema(homepageFaqs)]}
       />
 
       <Hero />
@@ -82,7 +82,7 @@ function Hero() {
             Licensed Electrical Contractor in Denver, CO
           </div>
           <h1 className="text-5xl sm:text-6xl lg:text-7xl font-extrabold text-white leading-[1.05] text-balance">
-            Trusted <span className="text-electric-400">Residential Electrician</span> in Denver, CO
+            Trusted <span className="text-electric-400">Residential Electrician</span> Serving Denver, Colorado
           </h1>
           <p className="text-xl lg:text-2xl text-ink-200 mt-7 max-w-2xl leading-relaxed">
             Full-service electrical company serving Denver, CO and surrounding metro communities. From fast repairs and 200A panel upgrades to EV charger installations and whole-home safety inspections.

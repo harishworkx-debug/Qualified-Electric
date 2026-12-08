@@ -66,6 +66,20 @@ export default function SEO({ title, description, canonical, ogImage, schema }: 
 export { SITE_URL };
 
 /**
+ * WebSite Schema for Homepage brand & sitelinks recognition
+ */
+export const webSiteSchema = {
+  '@context': 'https://schema.org',
+  '@type': 'WebSite',
+  '@id': `${SITE_URL}/#website`,
+  name: BUSINESS_NAME,
+  url: SITE_URL,
+  publisher: {
+    '@id': `${SITE_URL}/#organization`,
+  },
+};
+
+/**
  * Rich LocalBusiness / ElectricalContractor Schema
  * Implements all requested properties:
  * - name, url, telephone

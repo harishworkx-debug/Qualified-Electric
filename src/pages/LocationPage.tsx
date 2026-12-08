@@ -4,7 +4,7 @@ import {
   Building2, CheckCircle2, Layers
 } from 'lucide-react';
 import { serviceAreas, PHONE_DISPLAY, PHONE_TEL, ServiceArea } from '@/data/site-data';
-import SEO, { faqSchema, localBusinessSchema } from '@/components/SEO';
+import SEO, { faqSchema, localBusinessSchema, breadcrumbSchema } from '@/components/SEO';
 import CTASection from '@/components/CTASection';
 import FAQAccordion from '@/components/FAQAccordion';
 
@@ -19,7 +19,11 @@ export default function LocationPage({ slug }: { slug: string }) {
         canonical={`/${area.slug}`}
         schema={[
           localBusinessSchema,
-          faqSchema(area.faqs)
+          faqSchema(area.faqs),
+          breadcrumbSchema([
+            { name: 'Home', item: '/' },
+            { name: `${area.city}, ${area.state}`, item: `/${area.slug}` },
+          ]),
         ]}
       />
 

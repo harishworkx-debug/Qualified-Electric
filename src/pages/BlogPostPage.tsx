@@ -1,9 +1,42 @@
 import { useParams, Link, Navigate } from 'react-router-dom';
 import { ArrowRight, Calendar, Check, ChevronRight, Clock, HelpCircle, Phone, Share2, ShieldCheck, User, Zap } from 'lucide-react';
 import { blogPosts, BlogPost } from '@/data/blog-data';
-import SEO, { faqSchema, localBusinessSchema } from '@/components/SEO';
+import SEO, { faqSchema, localBusinessSchema, breadcrumbSchema, articleSchema } from '@/components/SEO';
 import CTASection from '@/components/CTASection';
 import FAQAccordion from '@/components/FAQAccordion';
+
+const blogServiceLinks: Record<string, { label: string; to: string }[]> = {
+  'when-to-upgrade-electrical-panel': [
+    { label: 'Electrical Panel Upgrade in Denver', to: '/electrical-panel-upgrade-denver-co' },
+    { label: 'Electrical Inspection in Denver', to: '/electrical-inspection-denver-co' },
+    { label: 'Electrical Repair in Denver', to: '/electrical-repair-denver-co' },
+    { label: 'Electrician in Lakewood, CO', to: '/electrician-lakewood-co' },
+  ],
+  'ev-charger-installation-cost-colorado': [
+    { label: 'EV Charger Installation in Denver', to: '/ev-charger-installation-denver-co' },
+    { label: 'Electrical Panel Upgrade in Denver', to: '/electrical-panel-upgrade-denver-co' },
+    { label: 'Electrician in Castle Rock, CO', to: '/electrician-castle-rock-co' },
+    { label: 'Electrician in Highlands Ranch, CO', to: '/electrician-highlands-ranch-co' },
+  ],
+  'signs-home-needs-rewiring': [
+    { label: 'Residential Wiring in Denver', to: '/residential-wiring-denver-co' },
+    { label: 'Electrical Troubleshooting in Denver', to: '/electrical-troubleshooting-denver-co' },
+    { label: 'Residential Electrician in Denver', to: '/residential-electrician-denver-co' },
+    { label: 'Electrician in Lakewood, CO', to: '/electrician-lakewood-co' },
+  ],
+  'electrician-cost-denver-co': [
+    { label: 'Residential Electrician in Denver', to: '/residential-electrician-denver-co' },
+    { label: 'Electrical Repair in Denver', to: '/electrical-repair-denver-co' },
+    { label: 'Electrical Panel Upgrade in Denver', to: '/electrical-panel-upgrade-denver-co' },
+    { label: 'Request an Estimate', to: '/contact' },
+  ],
+  'how-to-choose-electrician-denver': [
+    { label: 'Residential Electrician in Denver', to: '/residential-electrician-denver-co' },
+    { label: 'Electrical Inspection in Denver', to: '/electrical-inspection-denver-co' },
+    { label: 'About Qualified Electric', to: '/about' },
+    { label: 'Contact Our Team', to: '/contact' },
+  ],
+};
 
 export default function BlogPostPage() {
   const { slug } = useParams<{ slug: string }>();
@@ -24,7 +57,13 @@ export default function BlogPostPage() {
         ogImage={post.heroImage}
         schema={[
           localBusinessSchema,
+          articleSchema(post.title, post.metaDescription, post.slug, post.publishDate),
           faqSchema(post.faqs),
+          breadcrumbSchema([
+            { name: 'Home', item: '/' },
+            { name: 'Blog', item: '/blog' },
+            { name: post.title, item: `/blog/${post.slug}` },
+          ]),
         ]}
       />
 
@@ -211,6 +250,27 @@ export default function BlogPostPage() {
                   Qualified Electric is a licensed electrical contractor serving Denver, CO. All advice is verified against Colorado electrical codes (NEC).
                 </p>
               </div>
+
+              {/* Related Services & Local Pages */}
+              {blogServiceLinks[post.slug] && (
+                <div className="rounded-3xl bg-ink-50 p-6 border border-ink-200">
+                  <h4 className="font-display font-bold text-ink-900 text-base mb-4 flex items-center gap-2">
+                    <ShieldCheck className="w-4 h-4 text-electric-600" /> Related Services & Areas
+                  </h4>
+                  <div className="space-y-2.5">
+                    {blogServiceLinks[post.slug].map((link) => (
+                      <Link
+                        key={link.to}
+                        to={link.to}
+                        className="flex items-center justify-between p-3 rounded-xl bg-white border border-ink-100 hover:border-electric-400 text-sm font-semibold text-ink-800 hover:text-electric-700 transition-all"
+                      >
+                        <span>{link.label}</span>
+                        <ArrowRight className="w-4 h-4 text-electric-600 flex-shrink-0" />
+                      </Link>
+                    ))}
+                  </div>
+                </div>
+              )}
 
               {/* Related Articles */}
               {relatedPosts.length > 0 && (
